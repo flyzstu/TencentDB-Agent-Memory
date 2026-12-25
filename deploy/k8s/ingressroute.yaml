@@ -1,0 +1,21 @@
+# ==============================================================================
+# Team Memory Panel Traefik v3 IngressRoute (参考 agentmemory 规范)
+# panel.fly97.fun -> memory-panel:80 (前端 Web UI 及反代接口)
+# ==============================================================================
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: memory-panel
+  namespace: default
+  labels:
+    app: memory-panel
+spec:
+  entryPoints:
+    - https
+  routes:
+    - kind: Rule
+      match: Host(`panel.fly97.fun`)
+      services:
+        - name: memory-panel
+          port: 80
+  tls: {}
